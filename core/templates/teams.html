@@ -1,0 +1,185 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL 2025 Teams | cricIPL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f7f8fc;
+        }
+
+        header {
+            background: #141d33;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            color: #f4c15d;
+            font-size: 28px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4c15d;
+        }
+
+        .page-heading {
+            text-align: center;
+            padding: 45px 20px;
+        }
+
+        .page-heading h1 {
+            color: #f4c15d;
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .page-heading p {
+            color: #aab4ca;
+        }
+
+        .teams-container {
+            padding: 20px 7% 60px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 25px;
+        }
+
+        .team-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .team-card {
+            background: #141d33;
+            border: 1px solid #293653;
+            border-radius: 15px;
+            padding: 30px 20px;
+            text-align: center;
+            transition: 0.3s;
+            height: 100%;
+        }
+
+        .team-card:hover {
+            transform: translateY(-7px);
+            border-color: #927eff;
+            box-shadow: 0 8px 25px rgba(114, 87, 232, 0.2);
+        }
+
+        .team-card img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 18px;
+        }
+
+        .team-card h2 {
+            font-size: 19px;
+            margin-bottom: 8px;
+        }
+
+        .team-card p {
+            color: #aab4ca;
+        }
+
+        .view-team {
+            display: inline-block;
+            margin-top: 15px;
+            color: #f4c15d;
+            font-weight: bold;
+        }
+
+        footer {
+            background: #141d33;
+            text-align: center;
+            padding: 22px;
+            color: #aab4ca;
+        }
+
+        @media (max-width: 600px) {
+            .page-heading h1 {
+                font-size: 29px;
+            }
+
+            nav a {
+                margin-left: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">cricIPL 🏏</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/teams/">Teams</a>
+        <a href="{% url 'fixtures' %}">Fixtures</a>
+        <a href="{% url 'points' %}">Points Table</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+    </nav>
+</header>
+
+<section class="page-heading">
+    <h1>IPL 2025 Teams</h1>
+    <p>Explore all 10 teams participating in IPL 2025.</p>
+</section>
+
+<section class="teams-container">
+
+    {% for team in teams %}
+
+    <a href="/teams/{{ team.id }}/" class="team-link">
+
+        <div class="team-card">
+
+            {% if team.logo %}
+                <img src="{% static team.logo %}" alt="{{ team.name }}">
+            {% endif %}
+
+            <h2>{{ team.name }}</h2>
+            <p>{{ team.short_name }}</p>
+
+            <span class="view-team">View Team →</span>
+
+        </div>
+
+    </a>
+
+    {% endfor %}
+
+</section>
+
+<footer>
+    <p>© 2025 cricIPL | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

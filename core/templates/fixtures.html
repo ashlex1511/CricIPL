@@ -1,0 +1,461 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fixtures & Results | CricIPL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f7f8fc;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Background decoration */
+        body::before {
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: #7257e8;
+            filter: blur(160px);
+            opacity: 0.13;
+            top: 100px;
+            left: -150px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        body::after {
+            content: "";
+            position: fixed;
+            width: 400px;
+            height: 400px;
+            background: #f4c15d;
+            filter: blur(170px);
+            opacity: 0.08;
+            bottom: 0;
+            right: -150px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 7%;
+            background: rgba(20, 29, 51, 0.85);
+            border-bottom: 1px solid #293653;
+            backdrop-filter: blur(15px);
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        .logo {
+            color: #f4c15d;
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav a {
+            color: #aab4ca;
+            text-decoration: none;
+            margin-left: 25px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4c15d;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 65px 20px 45px;
+            animation: fadeDown 0.8s ease both;
+        }
+
+        .hero-label {
+            display: inline-block;
+            color: #f4c15d;
+            border: 1px solid #7257e8;
+            background: rgba(114, 87, 232, 0.12);
+            padding: 9px 18px;
+            border-radius: 30px;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(32px, 5vw, 52px);
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #f4c15d;
+        }
+
+        .hero p {
+            color: #aab4ca;
+            line-height: 1.7;
+        }
+
+        /* Match list */
+        .matches-container {
+            max-width: 1050px;
+            margin: auto;
+            padding: 10px 25px 70px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            gap: 12px;
+        }
+
+        .section-heading h2 {
+            font-size: 23px;
+        }
+
+        .season-tag {
+            background: #1c2945;
+            color: #f4c15d;
+            padding: 9px 15px;
+            border-radius: 20px;
+            font-size: 13px;
+        }
+
+        /* Match card */
+        .match-card {
+            position: relative;
+            background: linear-gradient(135deg, #141d33, #192541);
+            border: 1px solid #293653;
+            border-radius: 18px;
+            padding: 24px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            opacity: 0;
+            animation: cardEnter 0.65s ease forwards;
+            transition: transform 0.35s, border-color 0.35s,
+                        box-shadow 0.35s;
+        }
+
+        .match-card:nth-child(2) { animation-delay: 0.08s; }
+        .match-card:nth-child(3) { animation-delay: 0.16s; }
+        .match-card:nth-child(4) { animation-delay: 0.24s; }
+        .match-card:nth-child(5) { animation-delay: 0.32s; }
+
+        .match-card::before {
+            content: "";
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: #7257e8;
+            filter: blur(90px);
+            opacity: 0;
+            right: -60px;
+            top: -80px;
+            transition: opacity 0.4s;
+        }
+
+        .match-card:hover {
+            transform: translateY(-7px);
+            border-color: #927eff;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .match-card:hover::before {
+            opacity: 0.35;
+        }
+
+        .match-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-bottom: 18px;
+            border-bottom: 1px solid #293653;
+            color: #aab4ca;
+            font-size: 13px;
+            position: relative;
+        }
+
+        .match-number {
+            color: #f4c15d;
+            font-weight: bold;
+        }
+
+        .match-status {
+            padding: 7px 13px;
+            border-radius: 20px;
+            background: rgba(114, 87, 232, 0.16);
+            color: #b6a9ff;
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+        }
+
+        .match-status.completed {
+            background: rgba(50, 190, 130, 0.12);
+            color: #69dba8;
+        }
+
+        .match-content {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+            text-align: center;
+            gap: 20px;
+            padding: 30px 0 20px;
+            position: relative;
+        }
+
+        .team-name {
+            font-size: 23px;
+            font-weight: bold;
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .match-card:hover .team-name {
+            color: #f4c15d;
+            transform: scale(1.04);
+        }
+
+        .team-score {
+            color: #f4c15d;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+
+        .vs {
+            color: #927eff;
+            font-weight: bold;
+            font-size: 16px;
+            animation: pulse 2s infinite;
+        }
+
+        .match-bottom {
+            text-align: center;
+            color: #aab4ca;
+            font-size: 13px;
+            line-height: 1.8;
+            position: relative;
+        }
+
+        .result-text {
+            color: #f4c15d;
+            margin-top: 7px;
+            font-weight: bold;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 50px 20px;
+            background: #141d33;
+            border-radius: 16px;
+            color: #aab4ca;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #293653;
+            color: #aab4ca;
+            font-size: 13px;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes cardEnter {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.45; }
+        }
+
+        @media (max-width: 650px) {
+            nav {
+                padding: 18px 5%;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 13px;
+            }
+
+            .hero {
+                padding-top: 45px;
+            }
+
+            .match-card {
+                padding: 18px;
+            }
+
+            .match-content {
+                gap: 8px;
+            }
+
+            .team-name {
+                font-size: 17px;
+            }
+
+            .team-score {
+                font-size: 15px;
+            }
+
+            .match-top {
+                font-size: 11px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+
+            .match-card {
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">🏏 CricIPL</div>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/teams/">Teams</a>
+            <a href="{% url 'fixtures' %}">Fixtures</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-label">THE BIGGEST CRICKET LEAGUE</div>
+        <h1>IPL <span>2025</span> Fixtures</h1>
+        <p>Every match. Every moment. Every result.</p>
+    </section>
+
+    <main class="matches-container">
+
+        <div class="section-heading">
+            <h2>🏆 Matches & Results</h2>
+            <span class="season-tag">2025 Season</span>
+        </div>
+
+        {% for match in matches %}
+
+        <div class="match-card">
+
+            <div class="match-top">
+                <span class="match-number">
+                    MATCH {{ match.match_number }}
+                </span>
+
+                <span>{{ match.date|date:"d M Y" }}</span>
+
+                <span class="match-status {% if match.status == 'Completed' %}completed{% endif %}">
+                    {{ match.status }}
+                </span>
+            </div>
+
+            <div class="match-content">
+
+                <div>
+                    <div class="team-name">
+                        {{ match.team1.short_name }}
+                    </div>
+                    <div class="team-score">
+                        {{ match.team1_score }}
+                    </div>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div>
+                    <div class="team-name">
+                        {{ match.team2.short_name }}
+                    </div>
+                    <div class="team-score">
+                        {{ match.team2_score }}
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="match-bottom">
+                <p>📍 {{ match.venue }}</p>
+
+                {% if match.result_summary %}
+                    <p class="result-text">{{ match.result_summary }}</p>
+                {% elif match.winner %}
+                    <p class="result-text">
+                        Winner: {{ match.winner.short_name }}
+                    </p>
+                {% endif %}
+            </div>
+
+        </div>
+
+        {% empty %}
+
+        <div class="empty">
+            <h2>No matches available</h2>
+            <p>IPL 2025 match details will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </main>
+
+    <footer>
+        © 2025 CricIPL | Your Ultimate IPL Destination 🏏
+    </footer>
+
+</body>
+</html>

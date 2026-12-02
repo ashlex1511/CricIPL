@@ -1,0 +1,502 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player vs Team | CricIPL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #f7f8fc;
+}
+
+header {
+    background: #141d33;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    border-bottom: 1px solid #293653;
+}
+
+.logo {
+    color: #f4c15d;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #dce2f1;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    color: #f4c15d;
+}
+
+.hero {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #1c2945, #30205b);
+    animation: fadeIn 0.8s ease;
+}
+
+.hero span {
+    color: #f4c15d;
+    letter-spacing: 3px;
+    font-size: 13px;
+}
+
+.hero h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    margin: 18px 0;
+}
+
+.hero p {
+    color: #c5cbe0;
+    font-size: 17px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 45px auto;
+    padding: 0 20px;
+}
+
+.search-box {
+    background: #141d33;
+    border: 1px solid #293653;
+    padding: 30px;
+    border-radius: 18px;
+    animation: slideUp 0.8s ease;
+}
+
+.search-box h2 {
+    color: #f4c15d;
+    margin-bottom: 25px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+label {
+    display: block;
+    margin-bottom: 10px;
+    color: #c5cbe0;
+}
+
+select {
+    width: 100%;
+    padding: 15px;
+    border-radius: 9px;
+    background: #1c2945;
+    border: 1px solid #394969;
+    color: white;
+    font-size: 15px;
+}
+
+.search-btn {
+    margin-top: 25px;
+    padding: 14px 30px;
+    background: #f4c15d;
+    color: #111827;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-btn:hover {
+    background: #ffd778;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px #f4c15d33;
+}
+
+.results {
+    margin-top: 35px;
+    animation: slideUp 0.7s ease;
+}
+
+.results h2 {
+    margin-bottom: 22px;
+    color: #f4c15d;
+}
+
+.player-heading {
+    text-align: center;
+    background: linear-gradient(135deg, #30205b, #1c2945);
+    padding: 30px;
+    border-radius: 16px;
+    margin-bottom: 25px;
+}
+
+.player-heading h3 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.player-heading p {
+    color: #c5cbe0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #141d33;
+    border: 1px solid #293653;
+    border-radius: 14px;
+    padding: 24px 15px;
+    text-align: center;
+    transition: 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-7px);
+    border-color: #927eff;
+}
+
+.stat-card strong {
+    display: block;
+    color: #f4c15d;
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.stat-card span {
+    color: #aab4ca;
+    font-size: 14px;
+}
+
+.match-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #141d33;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.match-table th,
+.match-table td {
+    padding: 16px 12px;
+    text-align: center;
+    border-bottom: 1px solid #293653;
+}
+
+.match-table th {
+    background: #1c2945;
+    color: #f4c15d;
+}
+
+.match-table tr:hover {
+    background: #202d49;
+}
+
+.empty {
+    background: #141d33;
+    border-radius: 15px;
+    padding: 45px 20px;
+    text-align: center;
+    color: #aab4ca;
+    line-height: 1.8;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #141d33;
+    color: #aab4ca;
+    margin-top: 70px;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 700px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .match-table {
+        font-size: 12px;
+    }
+
+    .match-table th,
+    .match-table td {
+        padding: 10px 5px;
+    }
+
+    nav a {
+        margin-left: 8px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">CricIPL 🏏</div>
+    <nav>
+        <a href="/">Home</a>
+        <a href="/teams/">Teams</a>
+        <a href="{% url 'fixtures' %}">Fixtures</a>
+        <a href="{% url 'points' %}">Points Table</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <span>IPL 2025 PLAYER ANALYSIS</span>
+    <h1>Player <span>VS</span> Team</h1>
+    <p>Discover how your favourite player performs against every opponent.</p>
+</section>
+
+<div class="container">
+
+    <section class="search-box">
+        <h2>🏏 Select Your Comparison</h2>
+
+        <form method="GET" id="comparisonForm">
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Player</label>
+
+                    <select name="player" id="playerSelect" required>
+                        <option value="">Choose a player</option>
+
+                        {% for player in players %}
+                        <option
+                            value="{{ player.id }}"
+                            data-team="{{ player.team_id }}"
+                            {% if selected_player and selected_player.id == player.id %}selected{% endif %}>
+                            {{ player.name }} ({{ player.team.short_name }})
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div>
+                    <label>Select Opponent Team</label>
+
+                    <select name="opponent" id="opponentSelect" required>
+                        <option value="">Choose opponent</option>
+
+                        {% for team in teams %}
+                        <option
+                            value="{{ team.id }}"
+                            {% if selected_team and selected_team.id == team.id %}selected{% endif %}>
+                            {{ team.name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+            </div>
+
+            <button type="submit" class="search-btn">
+                Compare Performance →
+            </button>
+        </form>
+    </section>
+
+    {% if selected_player and selected_team %}
+
+    <section class="results">
+
+        <div class="player-heading">
+            <h3>{{ selected_player.name }}</h3>
+            <p>
+                {{ selected_player.team.name }}
+                vs
+                {{ selected_team.name }}
+            </p>
+        </div>
+
+        <h2>📊 Batting Performance</h2>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <strong>{{ summary.total_runs|default:0 }}</strong>
+                <span>Total Runs</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>{{ summary.total_matches|default:0 }}</strong>
+                <span>Matches with recorded stats</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>{{ summary.total_fours|default:0 }}</strong>
+                <span>Total Fours</span>
+            </div>
+
+            <div class="stat-card">
+                <strong>{{ summary.total_sixes|default:0 }}</strong>
+                <span>Total Sixes</span>
+            </div>
+
+        </div>
+
+        <h2>🏏 Match-by-Match Performance</h2>
+
+        {% if performances %}
+
+        <div style="overflow-x:auto;">
+            <table class="match-table">
+                <thead>
+                    <tr>
+                        <th>Match</th>
+                        <th>Date</th>
+                        <th>Runs</th>
+                        <th>Balls</th>
+                        <th>4s</th>
+                        <th>6s</th>
+                        <th>Wickets</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for performance in performances %}
+                    <tr>
+                        <td>#{{ performance.match.match_number }}</td>
+                        <td>{{ performance.match.date|date:"d M Y" }}</td>
+                        <td>{{ performance.runs }}</td>
+                        <td>{{ performance.balls_faced }}</td>
+                        <td>{{ performance.fours }}</td>
+                        <td>{{ performance.sixes }}</td>
+                        <td>{{ performance.wickets }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        {% else %}
+
+        <div class="empty">
+            <h3>No performance records found yet.</h3>
+            <p>
+                Add this player's match-by-match performance
+                through Django Admin to see the statistics here.
+            </p>
+        </div>
+
+        {% endif %}
+
+    </section>
+
+    {% endif %}
+
+</div>
+
+<footer>
+    © 2025 CricIPL | Your Ultimate IPL Destination 🏏
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const playerSelect = document.getElementById("playerSelect");
+    const opponentSelect = document.getElementById("opponentSelect");
+
+    // Store all opponent options when the page loads
+    const allOpponentOptions = Array.from(opponentSelect.options)
+        .filter(option => option.value !== "");
+
+    function updateOpponentTeams() {
+
+        const selectedPlayerOption =
+            playerSelect.options[playerSelect.selectedIndex];
+
+        const playerTeamId = selectedPlayerOption
+            ? selectedPlayerOption.dataset.team
+            : null;
+
+        // Remember the previously selected opponent
+        const previousOpponent = opponentSelect.value;
+
+        // Clear the opponent dropdown
+        opponentSelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "Choose opponent";
+        opponentSelect.appendChild(defaultOption);
+
+        // Add all teams except the player's own team
+        allOpponentOptions.forEach(function (teamOption) {
+
+            if (teamOption.value !== playerTeamId) {
+
+                const newOption = teamOption.cloneNode(true);
+
+                opponentSelect.appendChild(newOption);
+            }
+
+        });
+
+        // Restore previous selection if it is still allowed
+        const opponentStillAvailable = Array.from(
+            opponentSelect.options
+        ).some(option => option.value === previousOpponent);
+
+        if (opponentStillAvailable) {
+            opponentSelect.value = previousOpponent;
+        } else {
+            opponentSelect.value = "";
+        }
+    }
+
+    // Update opponent list when player changes
+    playerSelect.addEventListener("change", updateOpponentTeams);
+
+    // Run once when the page loads
+    updateOpponentTeams();
+
+});
+</script>
+
+</body>
+</html>

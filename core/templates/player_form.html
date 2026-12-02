@@ -1,0 +1,23 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{ page_title }} | cricIPL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Arial,sans-serif;background:#0b1020;color:#f7f8fc;min-height:100vh}
+header{background:#141d33;padding:20px 7%;display:flex;justify-content:space-between;align-items:center}.logo{color:#f4c15d;font-size:27px;font-weight:bold}nav a{color:white;text-decoration:none;margin-left:20px}
+main{max-width:760px;margin:55px auto;padding:0 20px}.panel{background:#141d33;border:1px solid #293653;border-radius:15px;padding:30px}.panel h1{color:#f4c15d;margin-bottom:8px}.muted{color:#aab4ca;margin-bottom:25px}.field{margin-bottom:18px}.field label{display:block;color:#c5cbe0;margin-bottom:8px}.field input,.field select{width:100%;padding:12px;border-radius:8px;border:1px solid #394765;background:#0b1020;color:white}.errorlist{color:#ffb4c2;margin:6px 0;list-style:none}.actions{display:flex;gap:12px;align-items:center;margin-top:22px}.save{background:#7257e8;color:white;border:0;border-radius:8px;padding:12px 20px;font-weight:bold;cursor:pointer}.back{color:#f4c15d;text-decoration:none}small{color:#aab4ca}
+</style>
+</head>
+<body>
+<header><div class="logo">cricIPL 🏏</div><nav><a href="/">Home</a><a href="/teams/">Teams</a></nav></header>
+<main><div class="panel">
+<h1>{{ page_title }}</h1><p class="muted">{{ team.name }} · Update player details below.</p>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}
+{% for field in form %}<div class="field"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}
+{% if player.photo %}<p class="muted">Current photo: <img src="{% static player.photo %}" alt="{{ player.name }}" style="width:64px;height:64px;object-fit:cover;border-radius:50%;vertical-align:middle"></p>{% endif %}
+<div class="actions"><button class="save" type="submit">Save Changes</button><a class="back" href="{% url 'team_detail' team.id %}">Cancel</a></div>
+</form></div></main>
+</body></html>

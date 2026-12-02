@@ -1,0 +1,601 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IPL 2025 Statistics | CricIPL</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #0b1020;
+    color: #f7f8fc;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #7257e8;
+    filter: blur(150px);
+    opacity: .14;
+    top: 100px;
+    left: -150px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: #f4c15d;
+    filter: blur(160px);
+    opacity: .08;
+    bottom: 0;
+    right: -150px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Navigation */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 7%;
+    background: rgba(20,29,51,.9);
+    border-bottom: 1px solid #293653;
+    backdrop-filter: blur(15px);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    color: #f4c15d;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #aab4ca;
+    text-decoration: none;
+    margin-left: 22px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: #f4c15d;
+}
+
+/* Hero */
+
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
+    animation: fadeDown .8s ease both;
+}
+
+.hero-label {
+    display: inline-block;
+    color: #f4c15d;
+    background: rgba(114,87,232,.15);
+    border: 1px solid #7257e8;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(32px,5vw,50px);
+    margin-bottom: 15px;
+}
+
+.hero h1 span {
+    color: #f4c15d;
+}
+
+.hero p {
+    color: #aab4ca;
+    line-height: 1.7;
+}
+
+/* Main */
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 10px 25px 70px;
+}
+
+.section-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 40px 0 22px;
+    gap: 15px;
+}
+
+.section-title h2 {
+    font-size: 23px;
+}
+
+.season {
+    background: #1c2945;
+    color: #f4c15d;
+    padding: 9px 16px;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+/* Cap cards */
+
+.cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 22px;
+}
+
+.cap-card {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg,#141d33,#1c2945);
+    border: 1px solid #293653;
+    border-radius: 20px;
+    padding: 28px;
+    transition: .35s;
+    animation: slideUp .7s ease both;
+}
+
+.cap-card:hover {
+    transform: translateY(-7px);
+    border-color: #927eff;
+    box-shadow: 0 15px 35px rgba(0,0,0,.3);
+}
+
+.cap-card h3 {
+    color: #f4c15d;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.cap-player {
+    font-size: 26px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.cap-team {
+    color: #aab4ca;
+    margin-bottom: 20px;
+}
+
+.cap-value {
+    color: #f4c15d;
+    font-size: 35px;
+    font-weight: bold;
+}
+
+.cap-description {
+    color: #aab4ca;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+/* Statistics tables */
+
+.stats-card {
+    background: linear-gradient(135deg,#141d33,#192541);
+    border: 1px solid #293653;
+    border-radius: 18px;
+    padding: 22px;
+    overflow-x: auto;
+    margin-bottom: 30px;
+    animation: slideUp .7s ease both;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+}
+
+thead {
+    background: #1c2945;
+}
+
+th {
+    padding: 16px 12px;
+    color: #aab4ca;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #293653;
+    text-align: center;
+    font-size: 14px;
+}
+
+tbody tr {
+    transition: .3s;
+}
+
+tbody tr:hover {
+    background: rgba(114,87,232,.15);
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.player-name {
+    text-align: left;
+    font-weight: bold;
+}
+
+.team-name {
+    color: #aab4ca;
+}
+
+.highlight {
+    color: #f4c15d;
+    font-weight: bold;
+}
+
+.empty {
+    padding: 35px;
+    text-align: center;
+    color: #aab4ca;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    border-top: 1px solid #293653;
+    color: #aab4ca;
+    font-size: 13px;
+}
+
+/* Animations */
+
+@keyframes fadeDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width:700px) {
+    nav {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+
+    .cap-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 10px 12px 50px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">🏏 CricIPL</div>
+    <div>
+        <a href="/">Home</a>
+        <a href="/teams/">Teams</a>
+        <a href="{% url 'fixtures' %}">Fixtures</a>
+        <a href="/{% url 'points' %}">Points Table</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+    </div>
+</nav>
+
+<section class="hero">
+    <div class="hero-label">IPL PERFORMANCE CENTER</div>
+    <h1>IPL <span>2025</span> Statistics</h1>
+    <p>Records, rankings and outstanding performances.</p>
+</section>
+
+<main class="container">
+
+    <!-- Orange and Purple Cap -->
+
+    <div class="section-title">
+        <h2>🏆 Season Leaders</h2>
+        <span class="season">2025 Season</span>
+    </div>
+
+    <div class="cap-grid">
+
+        <div class="cap-card">
+            <h3>🧡 Orange Cap Leader</h3>
+
+            {% for stat in orange_cap %}
+                {% if forloop.first %}
+                    <div class="cap-player">
+                        {{ stat.player.name }}
+                    </div>
+                    <div class="cap-team">
+                        {{ stat.player.team.short_name }}
+                    </div>
+                    <div class="cap-value">
+                        {{ stat.runs }}
+                    </div>
+                    <div class="cap-description">Total Runs</div>
+                {% endif %}
+            {% empty %}
+                <p class="empty">No batting records available.</p>
+            {% endfor %}
+        </div>
+
+        <div class="cap-card">
+            <h3>💜 Purple Cap Leader</h3>
+
+            {% for stat in purple_cap %}
+                {% if forloop.first %}
+                    <div class="cap-player">
+                        {{ stat.player.name }}
+                    </div>
+                    <div class="cap-team">
+                        {{ stat.player.team.short_name }}
+                    </div>
+                    <div class="cap-value">
+                        {{ stat.wickets }}
+                    </div>
+                    <div class="cap-description">Total Wickets</div>
+                {% endif %}
+            {% empty %}
+                <p class="empty">No bowling records available.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    <!-- Orange Cap rankings -->
+
+    <div class="section-title">
+        <h2>🧡 Top 10 Run Scorers</h2>
+    </div>
+
+    <div class="stats-card">
+        {% if orange_cap %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Matches</th>
+                    <th>Runs</th>
+                    <th>Average</th>
+                    <th>Strike Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in orange_cap %}
+                <tr>
+                    <td class="highlight">{{ forloop.counter }}</td>
+                    <td class="player-name">{{ stat.player.name }}</td>
+                    <td class="team-name">{{ stat.player.team.short_name }}</td>
+                    <td>{{ stat.matches }}</td>
+                    <td class="highlight">{{ stat.runs }}</td>
+                    <td>{{ stat.average }}</td>
+                    <td>{{ stat.strike_rate }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No batting statistics available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Purple Cap rankings -->
+
+    <div class="section-title">
+        <h2>💜 Top 10 Wicket Takers</h2>
+    </div>
+
+    <div class="stats-card">
+        {% if purple_cap %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Matches</th>
+                    <th>Wickets</th>
+                    <th>Economy</th>
+                    <th>Best Bowling</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in purple_cap %}
+                <tr>
+                    <td class="highlight">{{ forloop.counter }}</td>
+                    <td class="player-name">{{ stat.player.name }}</td>
+                    <td class="team-name">{{ stat.player.team.short_name }}</td>
+                    <td>{{ stat.matches }}</td>
+                    <td class="highlight">{{ stat.wickets }}</td>
+                    <td>{{ stat.economy }}</td>
+                    <td>{{ stat.best_bowling }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No bowling statistics available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Highest scores -->
+
+    <div class="section-title">
+        <h2>🔥 Highest Individual Scores</h2>
+    </div>
+
+    <div class="stats-card">
+        {% if highest_scores %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Highest Score</th>
+                    <th>Runs</th>
+                    <th>Strike Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in highest_scores %}
+                <tr>
+                    <td class="highlight">{{ forloop.counter }}</td>
+                    <td class="player-name">{{ stat.player.name }}</td>
+                    <td class="team-name">{{ stat.player.team.short_name }}</td>
+                    <td class="highlight">{{ stat.highest_score }}</td>
+                    <td>{{ stat.runs }}</td>
+                    <td>{{ stat.strike_rate }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No batting statistics available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Best bowling -->
+
+    <div class="section-title">
+        <h2>🎯 Best Bowling Performances</h2>
+    </div>
+
+    <div class="stats-card">
+        {% if best_bowling %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Best Bowling</th>
+                    <th>Wickets</th>
+                    <th>Economy</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in best_bowling %}
+                <tr>
+                    <td class="highlight">{{ forloop.counter }}</td>
+                    <td class="player-name">{{ stat.player.name }}</td>
+                    <td class="team-name">{{ stat.player.team.short_name }}</td>
+                    <td class="highlight">{{ stat.best_bowling }}</td>
+                    <td>{{ stat.wickets }}</td>
+                    <td>{{ stat.economy }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No bowling statistics available.</p>
+        {% endif %}
+    </div>
+
+    <!-- Best strike rates -->
+
+    <div class="section-title">
+        <h2>⚡ Best Batting Strike Rates</h2>
+    </div>
+
+    <div class="stats-card">
+        {% if best_strike_rates %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Player</th>
+                    <th>Team</th>
+                    <th>Runs</th>
+                    <th>Strike Rate</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for stat in best_strike_rates %}
+                <tr>
+                    <td class="highlight">{{ forloop.counter }}</td>
+                    <td class="player-name">{{ stat.player.name }}</td>
+                    <td class="team-name">{{ stat.player.team.short_name }}</td>
+                    <td>{{ stat.runs }}</td>
+                    <td class="highlight">{{ stat.strike_rate }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+            <p class="empty">No batting statistics available.</p>
+        {% endif %}
+    </div>
+
+</main>
+
+<footer>
+    © 2025 CricIPL | Your Ultimate IPL Destination 🏏
+</footer>
+
+</body>
+</html>

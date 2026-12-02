@@ -1,0 +1,441 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{{ player.name }} | cricIPL</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f7f8fc;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: rgba(20, 29, 51, 0.95);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            color: #f4c15d;
+            font-size: 27px;
+            font-weight: bold;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            transition: color 0.3s ease;
+        }
+
+        nav a:hover {
+            color: #f4c15d;
+        }
+
+        /* PLAYER PROFILE */
+
+        .profile {
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+            padding: 65px 20px;
+            background: linear-gradient(135deg, #1c2945, #30205b);
+            animation: fadeIn 0.9s ease both;
+        }
+
+        .profile::before {
+            content: "";
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: rgba(146, 126, 255, 0.18);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: -130px;
+            left: -100px;
+            pointer-events: none;
+        }
+
+        .profile::after {
+            content: "";
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(244, 193, 93, 0.12);
+            border-radius: 50%;
+            filter: blur(80px);
+            bottom: -150px;
+            right: -80px;
+            pointer-events: none;
+        }
+
+        .player-photo {
+            position: relative;
+            width: 155px;
+            height: 155px;
+            border-radius: 50%;
+            background: #293653;
+            border: 3px solid #f4c15d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            font-size: 55px;
+            box-shadow: 0 0 25px rgba(244, 193, 93, 0.2);
+            animation: floatIn 0.9s ease both;
+            overflow: hidden;
+        }
+
+        .player-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile h1 {
+            position: relative;
+            color: #f4c15d;
+            font-size: 38px;
+            margin-bottom: 12px;
+            animation: slideUp 0.8s 0.15s ease both;
+        }
+
+        .profile p {
+            position: relative;
+            color: #d1d7e9;
+            margin: 8px;
+            animation: slideUp 0.8s 0.25s ease both;
+        }
+
+        /* STATISTICS */
+
+        .stats-section {
+            padding: 50px 7%;
+        }
+
+        .stats-section h2 {
+            color: #f4c15d;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-card {
+            background: #141d33;
+            border: 1px solid #293653;
+            border-radius: 14px;
+            padding: 25px 15px;
+            text-align: center;
+            transition: transform 0.3s ease,
+                        border-color 0.3s ease,
+                        box-shadow 0.3s ease;
+            animation: slideUp 0.7s ease both;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-7px);
+            border-color: #927eff;
+            box-shadow: 0 10px 25px rgba(114, 87, 232, 0.2);
+        }
+
+        .stat-card h3 {
+            color: #aab4ca;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .stat-card p {
+            color: #f4c15d;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .stats-grid .stat-card:nth-child(2) {
+            animation-delay: 0.08s;
+        }
+
+        .stats-grid .stat-card:nth-child(3) {
+            animation-delay: 0.16s;
+        }
+
+        .stats-grid .stat-card:nth-child(4) {
+            animation-delay: 0.24s;
+        }
+
+        .stats-grid .stat-card:nth-child(5) {
+            animation-delay: 0.32s;
+        }
+
+        /* BACK BUTTON */
+
+        .back-link {
+            display: inline-block;
+            margin: 10px 7% 45px;
+            padding: 12px 20px;
+            color: #f4c15d;
+            text-decoration: none;
+            border: 1px solid #f4c15d;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .back-link:hover {
+            background: #f4c15d;
+            color: #0b1020;
+            transform: translateX(-4px);
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #141d33;
+            text-align: center;
+            padding: 24px;
+            color: #aab4ca;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(25px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            header {
+                justify-content: center;
+            }
+
+            nav {
+                text-align: center;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            .profile h1 {
+                font-size: 29px;
+            }
+
+            .stats-section h2 {
+                font-size: 23px;
+            }
+        }
+
+        /* ACCESSIBILITY */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">cricIPL 🏏</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/teams/">Teams</a>
+        <a href="{% url 'fixtures' %}">Fixtures</a>
+        <a href="{% url 'points' %}">Points Table</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+    </nav>
+</header>
+
+<!-- PLAYER PROFILE -->
+
+<section class="profile">
+
+    <div class="player-photo">
+        {% if player.photo %}
+            <img src="{% static player.photo %}" alt="{{ player.name }}">
+        {% else %}
+            🏏
+        {% endif %}
+    </div>
+
+    <h1>{{ player.name }}</h1>
+
+    <p>{{ player.team.name }}</p>
+    <p>{{ player.role }}</p>
+    <p>{{ player.nationality }}</p>
+
+    {% if player.jersey_number %}
+        <p>Jersey Number: {{ player.jersey_number }}</p>
+    {% endif %}
+
+</section>
+
+<!-- BATTING STATISTICS -->
+
+<section class="stats-section">
+
+    <h2>IPL 2025 Batting Statistics</h2>
+
+    <div class="stats-grid">
+
+        {% for stat in batting_stats %}
+
+        <div class="stat-card">
+            <h3>Matches</h3>
+            <p>{{ stat.matches }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Runs</h3>
+            <p>{{ stat.runs }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Highest Score</h3>
+            <p>{{ stat.highest_score }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Average</h3>
+            <p>{{ stat.average }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Strike Rate</h3>
+            <p>{{ stat.strike_rate }}</p>
+        </div>
+
+        {% empty %}
+
+        <p>Batting statistics not available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<!-- BOWLING STATISTICS -->
+
+<section class="stats-section">
+
+    <h2>IPL 2025 Bowling Statistics</h2>
+
+    <div class="stats-grid">
+
+        {% for stat in bowling_stats %}
+
+        <div class="stat-card">
+            <h3>Matches</h3>
+            <p>{{ stat.matches }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Wickets</h3>
+            <p>{{ stat.wickets }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Economy</h3>
+            <p>{{ stat.economy }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Overs</h3>
+            <p>{{ stat.overs }}</p>
+        </div>
+
+        <div class="stat-card">
+            <h3>Best Bowling</h3>
+            <p>{{ stat.best_bowling }}</p>
+        </div>
+
+        {% empty %}
+
+        <p>Bowling statistics not available.</p>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+<a href="/teams/{{ player.team.id }}/" class="back-link">
+    ← Back to {{ player.team.name }}
+</a>
+
+<footer>
+    <p>© 2025 cricIPL | All Rights Reserved</p>
+</footer>
+
+</body>
+</html>

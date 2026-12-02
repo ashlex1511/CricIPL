@@ -1,0 +1,648 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CricIPL | The IPL Fan Experience</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b1020;
+            color: #f7f8fc;
+            overflow-x: hidden;
+        }
+
+        /* NAVBAR */
+
+        header {
+            background: rgba(20, 29, 51, 0.96);
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid #293653;
+            backdrop-filter: blur(12px);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #f4c15d;
+            letter-spacing: 1px;
+        }
+
+        nav {
+            display: flex;
+            gap: 28px;
+        }
+
+        nav a {
+            color: #dce2f0;
+            text-decoration: none;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #f4c15d;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 650px;
+            padding: 100px 8%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+
+            background:
+                radial-gradient(ellipse at 50% 110%,
+                rgba(114, 87, 232, 0.35), transparent 60%),
+                radial-gradient(ellipse at 10% 10%,
+                rgba(244, 193, 93, 0.12), transparent 45%),
+                linear-gradient(135deg, #141d33, #211b45 60%, #0b1020);
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border: 1px solid rgba(244, 193, 93, 0.15);
+            border-radius: 50%;
+            animation: rotate 25s linear infinite;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            animation: fadeUp 1s ease;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            padding: 11px 24px;
+            border: 1px solid #7257e8;
+            border-radius: 30px;
+            color: #f4c15d;
+            letter-spacing: 3px;
+            font-size: 12px;
+            margin-bottom: 28px;
+            background: rgba(114, 87, 232, 0.12);
+        }
+
+        .hero h1 {
+            font-size: clamp(42px, 7vw, 78px);
+            line-height: 1.12;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #f4c15d;
+        }
+
+        .hero p {
+            max-width: 650px;
+            margin: 0 auto;
+            color: #bdc6dc;
+            font-size: 19px;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 18px;
+            margin-top: 38px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 16px 30px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-primary {
+            background: #f4c15d;
+            color: #141d33;
+        }
+
+        .btn-secondary {
+            border: 1px solid #927eff;
+            color: white;
+            background: rgba(114, 87, 232, 0.12);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(114, 87, 232, 0.3);
+        }
+
+        /* GENERAL SECTIONS */
+
+        section.content-section {
+            padding: 85px 8%;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-heading small {
+            color: #f4c15d;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+        .section-heading h2 {
+            font-size: 36px;
+            margin-top: 13px;
+        }
+
+        .section-heading p {
+            color: #aab4ca;
+            margin-top: 13px;
+            line-height: 1.7;
+        }
+
+        /* SEASON INTRO */
+
+        .season-box {
+            max-width: 1050px;
+            margin: auto;
+            background: linear-gradient(120deg, #182440, #251d4a);
+            border: 1px solid #35416a;
+            padding: 45px;
+            border-radius: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            animation: fadeUp 1s ease;
+        }
+
+        .season-box .trophy {
+            font-size: 60px;
+            margin-bottom: 18px;
+        }
+
+        .season-box h2 {
+            font-size: 32px;
+            color: #f4c15d;
+            margin-bottom: 15px;
+        }
+
+        .season-box p {
+            color: #c2cbe0;
+            line-height: 1.8;
+            max-width: 750px;
+            margin: auto;
+        }
+
+        /* EXPERIENCE CARDS */
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .experience-card {
+            background: #141d33;
+            border: 1px solid #293653;
+            border-radius: 17px;
+            padding: 32px 25px;
+            transition: 0.35s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-card:hover {
+            transform: translateY(-10px);
+            border-color: #927eff;
+            box-shadow: 0 15px 35px rgba(114, 87, 232, 0.18);
+        }
+
+        .experience-icon {
+            font-size: 42px;
+            margin-bottom: 22px;
+        }
+
+        .experience-card h3 {
+            color: #f4c15d;
+            font-size: 21px;
+            margin-bottom: 14px;
+        }
+
+        .experience-card p {
+            color: #aab4ca;
+            line-height: 1.7;
+            font-size: 14px;
+            min-height: 70px;
+        }
+
+        .experience-card a {
+            display: inline-block;
+            margin-top: 22px;
+            color: #927eff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .experience-card a:hover {
+            color: #f4c15d;
+        }
+
+        /* FAN SECTION */
+
+        .fan-section {
+            text-align: center;
+            background:
+                radial-gradient(circle at center,
+                rgba(114, 87, 232, 0.2), transparent 65%),
+                #141d33;
+            border-top: 1px solid #293653;
+            border-bottom: 1px solid #293653;
+        }
+
+        .fan-section h2 {
+            font-size: 38px;
+            margin-bottom: 20px;
+        }
+
+        .fan-section h2 span {
+            color: #f4c15d;
+        }
+
+        .fan-section p {
+            color: #aab4ca;
+            line-height: 1.8;
+            max-width: 650px;
+            margin: 0 auto 30px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #080d19;
+            padding: 35px 7%;
+            text-align: center;
+            color: #aab4ca;
+            line-height: 2;
+        }
+
+        footer strong {
+            color: #f4c15d;
+        }
+
+        /* ANIMATIONS */
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(35px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(35px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 850px) {
+            .experience-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            header {
+                flex-direction: column;
+            }
+
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .experience-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero {
+                min-height: 570px;
+                padding: 75px 6%;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-heading h2 {
+                font-size: 28px;
+            }
+
+            section.content-section {
+                padding: 65px 6%;
+            }
+
+            .season-box {
+                padding: 30px 20px;
+            }
+
+            .fan-section h2 {
+                font-size: 29px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+
+            .reveal {
+                opacity: 1;
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">CricIPL 🏏</div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/teams/">Teams</a>
+        <a href="{% url 'fixtures' %}">Fixtures</a>
+        <a href="{% url 'points' %}">Points Table</a>
+        <a href="{% url 'statistics' %}">Statistics</a>
+        <a href="{% url 'player_vs_team' %}">Runs</a>
+
+    </nav>
+</header>
+
+
+<!-- HERO SECTION -->
+
+<section class="hero">
+    <div class="hero-content">
+
+        <div class="hero-tag">
+            THE ULTIMATE IPL FAN EXPERIENCE
+        </div>
+
+        <h1>
+            ONE LEAGUE.<br>
+            <span>MILLIONS OF DREAMS.</span>
+        </h1>
+
+        <p>
+            Feel the passion. Celebrate the heroes.
+            Relive the unforgettable moments of IPL 2025.
+            Your cricket journey starts here.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="{% url 'teams' %}" class="btn btn-primary">
+                Explore Teams →
+            </a>
+
+            <a href="{% url 'fixtures' %}" class="btn btn-secondary">
+                Explore Matches
+            </a>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SEASON INTRODUCTION -->
+
+<section class="content-section">
+
+    <div class="season-box reveal">
+
+        <div class="trophy">🏆</div>
+
+        <h2>THE ROAD TO GLORY</h2>
+
+        <p>
+            Fourteen league matches for every team.
+            Incredible performances, unforgettable rivalries
+            and one ultimate dream — lifting the IPL trophy.
+
+            Explore the IPL 2025 season through CricIPL.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- FAN EXPERIENCE -->
+
+<section class="content-section">
+
+    <div class="section-heading reveal">
+        <small>EXPLORE CRICIPL</small>
+        <h2>Your IPL Universe</h2>
+        <p>
+            Everything a cricket fan wants, all in one place.
+        </p>
+    </div>
+
+
+    <div class="experience-grid">
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">🏏</div>
+            <h3>Meet the Teams</h3>
+            <p>
+                Discover all ten IPL teams, their squads,
+                player profiles and team details.
+            </p>
+            <a href="{% url 'teams' %}">Explore Teams →</a>
+        </div>
+
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">🏟️</div>
+            <h3>Match Centre</h3>
+            <p>
+                Explore IPL 2025 fixtures, match scores,
+                results and unforgettable encounters.
+            </p>
+            <a href="{% url 'fixtures' %}">View Matches →</a>
+        </div>
+
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">🏆</div>
+            <h3>Points Table</h3>
+            <p>
+                Follow team standings, points,
+                wins, losses and net run rates.
+            </p>
+            <a href="{% url 'points' %}">View Standings →</a>
+        </div>
+
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">⭐</div>
+            <h3>Player Performances</h3>
+            <p>
+                Discover batting and bowling records
+                and the stars of IPL 2025.
+            </p>
+            <a href="{% url 'statistics' %}">View Statistics →</a>
+        </div>
+
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">🔥</div>
+            <h3>Player Profiles</h3>
+            <p>
+                Explore player information, team details
+                and individual season performances.
+            </p>
+            <a href="{% url 'teams' %}">Discover Players →</a>
+        </div>
+
+
+        <div class="experience-card reveal">
+            <div class="experience-icon">💜</div>
+            <h3>Cricket Passion</h3>
+            <p>
+                Celebrate the excitement, competition
+                and spirit that make IPL special.
+            </p>
+            <a href="#fan-zone">Feel the Excitement →</a>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FAN SECTION -->
+
+<section class="content-section fan-section" id="fan-zone">
+
+    <div class="reveal">
+
+        <div style="font-size: 55px; margin-bottom: 20px;">
+            🏏
+        </div>
+
+        <h2>
+            THIS IS MORE THAN <span>CRICKET.</span>
+        </h2>
+
+        <p>
+            It's the roar of the crowd, the last-over finish,
+            the six that changes everything and the passion
+            that brings millions together.
+        </p>
+
+        <a href="{% url 'statistics' %}" class="btn btn-primary">
+            Explore IPL Records →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+    <h2 style="color: #f4c15d; margin-bottom: 10px;">
+        CricIPL 🏏
+    </h2>
+
+    <p>
+        Your Ultimate IPL Destination
+    </p>
+
+    <p>
+        © 2025 CricIPL | Made for Cricket Fans 💜
+    </p>
+</footer>
+
+
+<!-- SCROLL ANIMATION SCRIPT -->
+
+<script>
+    const revealElements = document.querySelectorAll(".reveal");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("active");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.12
+    });
+
+    revealElements.forEach((element) => {
+        observer.observe(element);
+    });
+</script>
+
+</body>
+</html>
